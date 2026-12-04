@@ -2,7 +2,7 @@ import { defineConfig } from "tsup";
 
 export default defineConfig([
   {
-    entry: ["src/index.ts", "src/icon-entries/*.tsx"],
+    entry: ["src/index.ts", "src/icon-entries/*.tsx", "src/icon-entries/duotone/*.tsx"],
     format: ["esm"],
     splitting: true,
     dts: true,

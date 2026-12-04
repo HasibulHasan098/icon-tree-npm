@@ -1,7 +1,7 @@
 {
   "name": "icon-tree-animate",
-  "version": "0.2.6",
-  "description": "Offline-ready React animated icon library with bundled Lottie icons, runtime recoloring, and static, loop, click, and hover modes.",
+  "version": "0.3.0",
+  "description": "Offline-ready React animated icon library with bundled Lottie icons, runtime recoloring, and outline and duotone variants, and static, loop, click, and hover modes.",
   "keywords": [
     "react",
     "icon",
@@ -33,7 +33,8 @@
   },
   "scripts": {
     "generate-registry": "node scripts/generate-registry.js ./src/icons",
-    "build": "npm run generate-registry && tsup && node scripts/generate-cjs-icons.js"
+    "build": "npm run generate-registry && tsup && node scripts/generate-cjs-icons.js",
+    "test": "node scripts/test.js"
   },
   "peerDependencies": {
     "react": ">=18",

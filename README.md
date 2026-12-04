@@ -48,10 +48,29 @@ import CopyIcon from "icon-tree-animate/icons/copy";
 
 These per-icon components accept the same props as the generic `Icon`, except that the icon ID is fixed by the import path. Continue using the generic `Icon` with `id` when the icon name is selected dynamically at runtime; that API includes the registry so it can resolve any ID.
 
+## Duotone icons
+
+651 of the icons also ship as **duotone** variants: the outline stays solid and closed shapes get a 30% opacity fill in the same color. Animations and runtime recoloring work the same way. Icons whose shapes are open lines or too small to fill are not included; check `duotoneIconIds`.
+
+```tsx
+import Icon from "icon-tree-animate";
+
+<Icon id="heart" type="duotone" size={32} color="#e5484d" mode="hover" />
+```
+
+`type` is `"outline"` (default) or `"duotone"`. With `type="duotone"`, `id` is typed as `DuotoneIconId`. Tree-shakeable entries live under `icons/duotone/`:
+
+```tsx
+import HeartDuo from "icon-tree-animate/icons/duotone/heart";
+```
+
+Regenerate the variant from the outline sources with `node scripts/convert-icons.js duotone` (output in `icons-duotone/`, move it to `src/icons-duotone/`), then run `npm run build`. `npm test` runs a smoke test against the build.
+
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
+| `type` | `"outline" \| "duotone"` | `"outline"` | Icon style variant |
 | `id` | `IconId` | required | Icon name, such as `"heart"` or `"arrow-right"` |
 | `size` | `number \| string` | `24` | Width and height of the wrapper |
 | `color` | `string` | `"currentColor"` | Hex color such as `"#ff0000"`; `"currentColor"` follows the wrapper's computed text color |
