@@ -1,8 +1,8 @@
 # icon-tree-animate
 
-An offline-ready React library of **946 animated Lottie icons**. Each icon is bundled with the package and lazy-loaded locally. After installation, rendering and icon search make no requests to an external icon API or host.
+An offline-ready React library of **946 animated outline icons plus 651 duotone variants**, all as Lottie animations. Each icon is bundled with the package and lazy-loaded locally. After installation, rendering and icon search make no requests to an external icon API or host.
 
-Use the component to render an icon at a chosen size and color, with static, loop, click, or hover playback. The package supports React 18 and later and includes ESM, CommonJS, and TypeScript declaration outputs.
+Use the component to render an icon in the `outline` or `duotone` style at a chosen size and color, with static, loop, click, or hover playback. The package supports React 18 and later and includes ESM, CommonJS, and TypeScript declaration outputs.
 
 ## Install
 
@@ -64,7 +64,15 @@ import Icon from "icon-tree-animate";
 import HeartDuo from "icon-tree-animate/icons/duotone/heart";
 ```
 
-Regenerate the variant from the outline sources with `node scripts/convert-icons.js duotone` (output in `icons-duotone/`, move it to `src/icons-duotone/`), then run `npm run build`. `npm test` runs a smoke test against the build.
+### Generating the duotone set
+
+```bash
+node scripts/convert-icons.js duotone            # writes ./icons-duotone (move into src/icons-duotone)
+node scripts/convert-icons.js duotone . . --min-area=0.2   # stricter: skip icons with small fills
+node scripts/build-gallery.js icons-duotone gallery.html   # self-contained preview page
+```
+
+The converter adds a fill under each closed shape's stroke, reusing the same path and trim animation. Icons with no closed shape, or a fill smaller than `--min-area` (default 10% of the canvas), are skipped.
 
 ## Props
 
@@ -90,6 +98,7 @@ Regenerate the variant from the outline sources with `node scripts/convert-icons
 
 ```tsx
 <Icon id="heart" mode="static" />
+<Icon id="heart" type="duotone" mode="static" />
 <Icon id="arrow-right" mode="loop" color="#2477d4" />
 <Icon id="tick-circle" mode="onClick" onClick={() => save()} />
 <Icon id="star" mode="hover" />
@@ -123,15 +132,16 @@ The `color` prop updates Lottie solid fill and stroke colors in memory. `current
 
 ## Offline behavior and package contents
 
-The package includes all 946 icon animations as local modules. Neither API fetches icon data from a remote URL. The CLI searches the included local index. Per-icon ESM subpaths let bundlers emit only the selected animations; the generic `Icon` entry is intended for runtime-selected IDs and includes the registry.
+The package includes all 946 outline and 651 duotone icon animations as local modules. Neither API fetches icon data from a remote URL. The CLI searches the included local index. Per-icon ESM subpaths let bundlers emit only the selected animations; the generic `Icon` entry is intended for runtime-selected IDs and includes the registry.
 
 ## Build and update the icon registry
 
-The repository keeps source animation JSON files in `src/icons/`. After adding or removing source icons, regenerate the typed registry and CLI index, then build:
+The repository keeps source animation JSON files in `src/icons/` (outline) and `src/icons-duotone/` (duotone). After adding or removing source icons, regenerate the typed registry and CLI index, then build and test:
 
 ```bash
 npm run generate-registry
 npm run build
+npm test
 ```
 
 The build writes the generic ESM/CommonJS entries, tree-shakeable per-icon ESM entries and declarations, and CommonJS compatibility entries to `dist/`. Only the built files and CLI files are included in the npm package.
