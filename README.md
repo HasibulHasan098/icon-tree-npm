@@ -23,7 +23,7 @@ A quick drop-in. Every icon is inlined in one file (about 14 MB raw, under 1 MB 
 ```html
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/umd/icon-tree-animate.min.js"></script>
 <script>
   const { Icon } = window.IconTreeAnimate;
   const root = ReactDOM.createRoot(document.getElementById("app"));
@@ -39,13 +39,13 @@ Keeps lazy loading: each icon is fetched from `chunks/` only when it first rende
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script type="module">
-  import { Icon } from "https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/esm/index.js";
+  import { Icon } from "https://cdn.jsdelivr.net/gh/HasibulHasan098/icon-tree-npm@v0.3.2/dist-browser/esm/index.js";
   const root = ReactDOM.createRoot(document.getElementById("app"));
   root.render(React.createElement(Icon, { id: "heart", size: 48, color: "#e5484d", mode: "loop" }));
 </script>
 ```
 
-The ESM build uses relative imports for its icon chunks, so the CDN must serve the whole `dist-browser/esm/` directory. jsDelivr, unpkg, and cdnjs all do.
+The ESM build uses relative imports for its icon chunks, so the CDN must serve the whole `dist-browser/esm/` directory. jsDelivr (GitHub tag or npm), unpkg, and cdnjs all do. The same files are also published to npm, so `https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/...` works once the release finishes npm processing.
 
 ### cdnjs
 
