@@ -17,6 +17,11 @@
     "type": "git",
     "url": "git+https://github.com/HasibulHasan098/icon-tree-npm.git"
   },
+  "authors": [
+    {
+      "name": "HasibulHasan098"
+    }
+  ],
   "filename": "icon-tree-animate.min.js",
   "autoupdate": {
     "source": "npm",

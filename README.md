@@ -23,7 +23,7 @@ A quick drop-in. Every icon is inlined in one file (about 14 MB raw, under 1 MB 
 ```html
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.1/dist-browser/umd/icon-tree-animate.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/umd/icon-tree-animate.min.js"></script>
 <script>
   const { Icon } = window.IconTreeAnimate;
   const root = ReactDOM.createRoot(document.getElementById("app"));
@@ -39,7 +39,7 @@ Keeps lazy loading: each icon is fetched from `chunks/` only when it first rende
 <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
 <script type="module">
-  import { Icon } from "https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.1/dist-browser/esm/index.js";
+  import { Icon } from "https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.2/dist-browser/esm/index.js";
   const root = ReactDOM.createRoot(document.getElementById("app"));
   root.render(React.createElement(Icon, { id: "heart", size: 48, color: "#e5484d", mode: "loop" }));
 </script>
@@ -49,11 +49,11 @@ The ESM build uses relative imports for its icon chunks, so the CDN must serve t
 
 ### cdnjs
 
-Once the package is accepted into cdnjs (metadata is in `cdnjs/package.json`), the same builds are served at:
+cdnjs is a curated catalog: a new library goes in through a pull request to [`cdnjs/packages`](https://github.com/cdnjs/packages) and is reviewed manually. The submission metadata is in `cdnjs/package.json`, and cdnjs only requires an OSI license (MIT) plus either 800 npm downloads/month or 200 GitHub stars, so a brand-new library may have to wait before it meets the popularity bar. Until it is accepted, use the jsDelivr URLs above. Once it goes live, the same builds are served at:
 
 ```
-https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.1/icon-tree-animate.min.js
-https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.1/index.js
+https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js
+https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/index.js
 ```
 
 ### Build the browser bundle

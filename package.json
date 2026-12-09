@@ -1,6 +1,6 @@
 {
   "name": "icon-tree-animate",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Offline-ready React animated icon library with bundled Lottie icons, runtime recoloring, and outline and duotone variants, and static, loop, click, and hover modes.",
   "keywords": [
     "react",
