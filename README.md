@@ -12,6 +12,64 @@ npm install icon-tree-animate
 
 `react` and `react-dom` version 18 or later are peer dependencies. `lottie-react` is installed as a package dependency.
 
+## Use from a CDN (no bundler)
+
+The package ships a browser build in `dist-browser/` in two formats. Both read React from the global `React`, so load React and ReactDOM first; the library never ships a second copy of React.
+
+### Script tag (UMD)
+
+A quick drop-in. Every icon is inlined in one file (about 14 MB raw, under 1 MB gzipped), and it exposes `window.IconTreeAnimate`.
+
+```html
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.1/dist-browser/umd/icon-tree-animate.min.js"></script>
+<script>
+  const { Icon } = window.IconTreeAnimate;
+  const root = ReactDOM.createRoot(document.getElementById("app"));
+  root.render(React.createElement(Icon, { id: "heart", size: 48, color: "#e5484d", mode: "loop" }));
+</script>
+```
+
+### ES modules (recommended)
+
+Keeps lazy loading: each icon is fetched from `chunks/` only when it first renders, so a page downloads just the icons it uses.
+
+```html
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script type="module">
+  import { Icon } from "https://cdn.jsdelivr.net/npm/icon-tree-animate@0.3.1/dist-browser/esm/index.js";
+  const root = ReactDOM.createRoot(document.getElementById("app"));
+  root.render(React.createElement(Icon, { id: "heart", size: 48, color: "#e5484d", mode: "loop" }));
+</script>
+```
+
+The ESM build uses relative imports for its icon chunks, so the CDN must serve the whole `dist-browser/esm/` directory. jsDelivr, unpkg, and cdnjs all do.
+
+### cdnjs
+
+Once the package is accepted into cdnjs (metadata is in `cdnjs/package.json`), the same builds are served at:
+
+```
+https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.1/icon-tree-animate.min.js
+https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.1/index.js
+```
+
+### Build the browser bundle
+
+```bash
+npm run build:browser   # writes dist-browser/umd and dist-browser/esm
+```
+
+`npm publish` runs the normal build and the browser build automatically through `prepublishOnly`.
+
+Runnable examples are in `examples/umd.html` and `examples/esm.html`. Serve the repository root to open them:
+
+```bash
+node scripts/serve-examples.mjs   # http://localhost:8090/examples/umd.html
+```
+
 ## Quick start
 
 ```tsx
@@ -145,6 +203,11 @@ npm test
 ```
 
 The build writes the generic ESM/CommonJS entries, tree-shakeable per-icon ESM entries and declarations, and CommonJS compatibility entries to `dist/`. Only the built files and CLI files are included in the npm package.
+
+The browser/CDN build (`npm run build:browser`) writes to `dist-browser/`:
+
+- `dist-browser/umd/icon-tree-animate.min.js`: single-file UMD-style IIFE for `<script>` tags.
+- `dist-browser/esm/index.js` plus `dist-browser/esm/chunks/*`: ES module entry with one lazily loaded chunk per icon.
 
 Before publishing a release, inspect the package contents and compressed size:
 

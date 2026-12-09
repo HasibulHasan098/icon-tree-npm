@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Icon Tree Animate — UMD / script-tag example</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; padding: 40px; background: #fff; color: #1a1a1a; }
+      .row { display: flex; gap: 24px; flex-wrap: wrap; }
+      .cell { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; }
+      code { font-size: 12px; color: #666; }
+    </style>
+  </head>
+  <body>
+    <h1>Single-file UMD</h1>
+    <p>One script tag. Exposes <code>window.IconTreeAnimate</code>.</p>
+    <div class="row" id="root"></div>
+
+    <!-- React first: the library reads window.React and never ships its own copy. -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- The CDN build (relative path here; on a CDN use the full URL). -->
+    <script src="../dist-browser/umd/icon-tree-animate.min.js"></script>
+
+    <script>
+      (function () {
+        var API = window.IconTreeAnimate;
+        var React = window.React;
+        var ReactDOM = window.ReactDOM;
+
+        function Cell(props) {
+          return React.createElement(
+            "div",
+            { className: "cell" },
+            React.createElement(API.Icon, {
+              id: props.id,
+              type: props.type,
+              size: 56,
+              color: props.color,
+              mode: "loop",
+            }),
+            React.createElement("code", null, props.id + (props.type ? " (" + props.type + ")" : ""))
+          );
+        }
+
+        ReactDOM.createRoot(document.getElementById("root")).render(
+          React.createElement(
+            React.Fragment,
+            null,
+            React.createElement(Cell, { id: "heart", color: "#e5484d" }),
+            React.createElement(Cell, { id: "activity", color: "#2563eb" }),
+            React.createElement(Cell, { id: "zoom", color: "#0a7d33" }),
+            React.createElement(Cell, { id: "heart", type: "duotone", color: "#7c3aed" })
+          )
+        );
+      })();
+    </script>
+  </body>
+</html>

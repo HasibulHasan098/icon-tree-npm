@@ -1,6 +1,6 @@
 {
   "name": "icon-tree-animate",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Offline-ready React animated icon library with bundled Lottie icons, runtime recoloring, and outline and duotone variants, and static, loop, click, and hover modes.",
   "keywords": [
     "react",
@@ -16,6 +16,14 @@
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
+  "unpkg": "./dist-browser/umd/icon-tree-animate.min.js",
+  "jsdelivr": "./dist-browser/umd/icon-tree-animate.min.js",
+  "license": "MIT",
+  "homepage": "https://www.npmjs.com/package/icon-tree-animate",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HasibulHasan098/icon-tree-npm.git"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.mts",
@@ -34,6 +42,8 @@
   "scripts": {
     "generate-registry": "node scripts/generate-registry.js ./src/icons",
     "build": "npm run generate-registry && tsup && node scripts/generate-cjs-icons.js",
+    "build:browser": "node scripts/build-browser.mjs",
+    "prepublishOnly": "npm run build && npm run build:browser",
     "test": "node scripts/test.js"
   },
   "peerDependencies": {
@@ -46,11 +56,13 @@
   "devDependencies": {
     "@types/react": "^18.0.0",
     "@types/react-dom": "^18.0.0",
+    "esbuild": "^0.28.2",
     "tsup": "^9.0.0",
     "typescript": "^5.0.0"
   },
   "files": [
     "dist",
+    "dist-browser",
     "scripts"
   ]
 }
