@@ -49,7 +49,7 @@ The ESM build uses relative imports for its icon chunks, so the CDN must serve t
 
 ### cdnjs
 
-cdnjs is a curated catalog: a new library goes in through a pull request to [`cdnjs/packages`](https://github.com/cdnjs/packages) and is reviewed manually. The submission metadata is in `cdnjs/package.json`, and cdnjs only requires an OSI license (MIT) plus either 800 npm downloads/month or 200 GitHub stars, so a brand-new library may have to wait before it meets the popularity bar. Until it is accepted, use the jsDelivr URLs above. Once it goes live, the same builds are served at:
+cdnjs is a curated catalog: a new library goes in through a pull request to [`cdnjs/packages`](https://github.com/cdnjs/packages) and is reviewed manually. The submission is open as [PR #2342](https://github.com/cdnjs/packages/pull/2342), with the metadata kept in `cdnjs/package.json`. cdnjs requires an OSI license (MIT) and a popularity bar of at least 800 npm downloads/month or 200 GitHub stars, so a brand-new library may have to build up usage before it is accepted. Until then, use the jsDelivr URLs above. Once it goes live, the same builds are served at:
 
 ```
 https://cdnjs.cloudflare.com/ajax/libs/icon-tree-animate/0.3.2/icon-tree-animate.min.js
